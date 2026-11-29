@@ -28,10 +28,26 @@ class Coordinate():
         self.horizontal = horizontal
         self.vertical = vertical
 
+    def __eq__(self, other):
+        if not isinstance(other, Coordinate):
+            return NotImplemented
+        return (self.horizontal, self.vertical) == (other.horizontal, other.vertical)
+
+    def __hash__(self):
+        return hash((self.horizontal, self.vertical))
+
 class Piece():
     def __init__(self, piece_name: PieceName, piece_color: Color):
         self.piece_name = piece_name
         self.piece_color = piece_color
+
+    def __eq__(self, other):
+        if not isinstance(other, Piece):
+            return NotImplemented
+        return (self.piece_name, self.piece_color) == (other.piece_name, other.piece_color)
+
+    def __hash__(self):
+        return hash((self.piece_name, self.piece_color))
 
     def can_move(self, from_coordinate: Coordinate, to_coordinate: Coordinate):
         return True
@@ -45,6 +61,11 @@ class Square():
     def __init__(self, coordinate: Coordinate, value: SquareValue):
         self.coordinate = coordinate
         self.value = value
+
+    def __eq__(self, other):
+        if not isinstance(other, Square):
+            return NotImplemented
+        return (self.coordinate, self.value) == (other.coordinate, other.value)
 
 class Position():
     STARTING_POSITION_SQUARES = [
