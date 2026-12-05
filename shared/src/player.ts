@@ -1,4 +1,4 @@
-import type { Color, Piece } from './pieces.js'
+import type { Color, Piece } from './pieces/index.js'
 
 export class Player {
   constructor(readonly color: Color) {}

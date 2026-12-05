@@ -1,8 +1,8 @@
-import { Color, type Piece, PieceName } from './pieces.js'
+import { Color, createPiece, type Piece, pieceFromJSON, PieceName, type PieceState } from './pieces/index.js'
 import { FILES, RANKS, Square, type SquareName } from './square.js'
 
 /** Plain board as sent over the wire. Every square is present; `null` means the square is empty. */
-export type BoardState = Record<SquareName, Piece | null>
+export type BoardState = Record<SquareName, PieceState | null>
 
 const BACK_RANK: PieceName[] = [
   PieceName.Rook,
@@ -16,10 +16,10 @@ const BACK_RANK: PieceName[] = [
 ]
 
 export class Board {
-  private constructor(private readonly squares: BoardState) {}
+  private constructor(private readonly squares: Record<SquareName, Piece | null>) {}
 
   static empty(): Board {
-    const squares = {} as BoardState
+    const squares = {} as Record<SquareName, Piece | null>
     for (const rank of RANKS) {
       for (const file of FILES) {
         squares[`${file}${rank}`] = null
@@ -31,16 +31,20 @@ export class Board {
   static starting(): Board {
     const board = Board.empty()
     FILES.forEach((file, i) => {
-      board.setPiece(new Square(file, 8), { name: BACK_RANK[i], color: Color.Black })
-      board.setPiece(new Square(file, 7), { name: PieceName.Pawn, color: Color.Black })
-      board.setPiece(new Square(file, 2), { name: PieceName.Pawn, color: Color.White })
-      board.setPiece(new Square(file, 1), { name: BACK_RANK[i], color: Color.White })
+      board.setPiece(new Square(file, 8), createPiece(BACK_RANK[i], Color.Black))
+      board.setPiece(new Square(file, 7), createPiece(PieceName.Pawn, Color.Black))
+      board.setPiece(new Square(file, 2), createPiece(PieceName.Pawn, Color.White))
+      board.setPiece(new Square(file, 1), createPiece(BACK_RANK[i], Color.White))
     })
     return board
   }
 
   static fromJSON(state: BoardState): Board {
-    return new Board({ ...state })
+    const board = Board.empty()
+    for (const [name, piece] of Object.entries(state) as [SquareName, PieceState | null][]) {
+      board.setPiece(Square.fromName(name), piece && pieceFromJSON(piece))
+    }
+    return board
   }
 
   pieceAt(square: Square): Piece | null {
@@ -52,7 +56,11 @@ export class Board {
   }
 
   toJSON(): BoardState {
-    return { ...this.squares }
+    const state = {} as BoardState
+    for (const [name, piece] of Object.entries(this.squares) as [SquareName, Piece | null][]) {
+      state[name] = piece && piece.toJSON()
+    }
+    return state
   }
 
   getAllowedSquares(_piece: Piece, _from: Square): Square[] {

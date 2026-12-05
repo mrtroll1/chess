@@ -1,5 +1,5 @@
 import { Board } from './board.js'
-import type { Piece } from './pieces.js'
+import type { Piece } from './pieces/index.js'
 import type { Player } from './player.js'
 import type { Square } from './square.js'
 

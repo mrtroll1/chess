@@ -1,5 +1,5 @@
 import type { BoardState } from './board.js'
-import type { Color } from './pieces.js'
+import type { Color } from './pieces/index.js'
 import type { SquareName } from './square.js'
 
 // --- API contract (all routes are prefixed with /api) ---

@@ -1,6 +1,6 @@
 export * from './api.js'
 export * from './board.js'
 export * from './game.js'
-export * from './pieces.js'
+export * from './pieces/index.js'
 export * from './player.js'
 export * from './square.js'
