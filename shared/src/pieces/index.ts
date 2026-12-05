@@ -2,7 +2,7 @@ import { Bishop } from './bishop.js'
 import { King } from './king.js'
 import { Knight } from './knight.js'
 import { Pawn } from './pawn.js'
-import { type Color, type Piece, PieceName, type PieceState } from './piece.js'
+import { type Color, type Piece, PieceName } from './piece.js'
 import { Queen } from './queen.js'
 import { Rook } from './rook.js'
 
@@ -20,8 +20,4 @@ const PIECE_CLASSES: Record<PieceName, new (color: Color) => Piece> = {
 
 export function createPiece(name: PieceName, color: Color): Piece {
   return new PIECE_CLASSES[name](color)
-}
-
-export function pieceFromJSON(state: PieceState): Piece {
-  return createPiece(state.name, state.color)
 }

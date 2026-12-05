@@ -40,8 +40,4 @@ export class Square {
   toString(): SquareName {
     return this.name
   }
-
-  toJSON(): SquareName {
-    return this.name
-  }
 }

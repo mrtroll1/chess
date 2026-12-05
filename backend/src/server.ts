@@ -1,6 +1,7 @@
 import {
   type ApiError,
-  type BoardState,
+  boardToJSON,
+  type BoardJSON,
   ChessGame,
   DomainError,
   type Game,
@@ -21,10 +22,10 @@ await app.register(
       const { id } = req.params
       const game = new ChessGame()
       games.set(id, game)
-      return { id, board: game.board.toJSON() }
+      return { id, board: boardToJSON(game.board) }
     })
 
-    api.post<{ Params: { id: GameId }; Body: MoveRequest; Reply: BoardState | ApiError }>(
+    api.post<{ Params: { id: GameId }; Body: MoveRequest; Reply: BoardJSON | ApiError }>(
       '/game/:id/position/move',
       async (req, reply) => {
         const game = games.get(req.params.id)
@@ -42,16 +43,16 @@ await app.register(
           }
           throw err
         }
-        return game.board.toJSON()
+        return boardToJSON(game.board)
       },
     )
 
-    api.get<{ Params: { id: GameId }; Reply: BoardState | ApiError }>('/game/:id/position/current', async (req, reply) => {
+    api.get<{ Params: { id: GameId }; Reply: BoardJSON | ApiError }>('/game/:id/position/current', async (req, reply) => {
       const game = games.get(req.params.id)
       if (!game) {
         return reply.code(404).send({ error: 'Game not found' })
       }
-      return game.board.toJSON()
+      return boardToJSON(game.board)
     })
   },
   { prefix: '/api' },

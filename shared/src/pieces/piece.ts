@@ -12,17 +12,8 @@ export enum PieceName {
   King = 'K',
 }
 
-export interface PieceState {
-  name: PieceName
-  color: Color
-}
-
 export abstract class Piece {
   abstract readonly name: PieceName
 
   constructor(readonly color: Color) {}
-
-  toJSON(): PieceState {
-    return { name: this.name, color: this.color }
-  }
 }

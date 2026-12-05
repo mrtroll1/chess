@@ -1,8 +1,5 @@
-import { Color, createPiece, type Piece, pieceFromJSON, PieceName, type PieceState } from './pieces/index.js'
+import { Color, createPiece, type Piece, PieceName } from './pieces/index.js'
 import { FILES, RANKS, Square, type SquareName } from './square.js'
-
-/** Plain board as sent over the wire. Every square is present; `null` means the square is empty. */
-export type BoardState = Record<SquareName, PieceState | null>
 
 const BACK_RANK: PieceName[] = [
   PieceName.Rook,
@@ -39,14 +36,6 @@ export class Board {
     return board
   }
 
-  static fromJSON(state: BoardState): Board {
-    const board = Board.empty()
-    for (const [name, piece] of Object.entries(state) as [SquareName, PieceState | null][]) {
-      board.setPiece(Square.fromName(name), piece && pieceFromJSON(piece))
-    }
-    return board
-  }
-
   pieceAt(square: Square): Piece | null {
     return this.squares[square.name]
   }
@@ -55,12 +44,12 @@ export class Board {
     this.squares[square.name] = piece
   }
 
-  toJSON(): BoardState {
-    const state = {} as BoardState
-    for (const [name, piece] of Object.entries(this.squares) as [SquareName, Piece | null][]) {
-      state[name] = piece && piece.toJSON()
-    }
-    return state
+  /** Every square with what stands on it (`null` if empty). */
+  entries(): [Square, Piece | null][] {
+    return (Object.entries(this.squares) as [SquareName, Piece | null][]).map(([name, piece]) => [
+      Square.fromName(name),
+      piece,
+    ])
   }
 
   getAllowedSquares(_piece: Piece, _from: Square): Square[] {
