@@ -1,5 +1,5 @@
-import { Piece, PieceName } from './piece.js'
+import { Piece, PieceType } from './piece.js'
 
 export class King extends Piece {
-  readonly name = PieceName.King
+  readonly type = PieceType.King
 }

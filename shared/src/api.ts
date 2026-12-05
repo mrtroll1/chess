@@ -1,5 +1,5 @@
 import { Board } from './board.js'
-import { type Color, createPiece, type Piece, type PieceName } from './pieces/index.js'
+import { type Color, createPiece, type Piece, type PieceType } from './pieces/index.js'
 import { Square, type SquareName } from './square.js'
 
 // --- API contract (all routes are prefixed with /api) ---
@@ -11,7 +11,7 @@ import { Square, type SquareName } from './square.js'
 export type GameId = string
 
 export interface PieceJSON {
-  name: PieceName
+  type: PieceType
   color: Color
 }
 
@@ -36,11 +36,11 @@ export interface ApiError {
 // --- Mapping between the domain and the JSON shapes above ---
 
 export function pieceToJSON(piece: Piece): PieceJSON {
-  return { name: piece.name, color: piece.color }
+  return { type: piece.type, color: piece.color }
 }
 
 export function pieceFromJSON(json: PieceJSON): Piece {
-  return createPiece(json.name, json.color)
+  return createPiece(json.type, json.color)
 }
 
 export function boardToJSON(board: Board): BoardJSON {

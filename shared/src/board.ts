@@ -1,15 +1,15 @@
-import { Color, createPiece, type Piece, PieceName } from './pieces/index.js'
+import { Color, createPiece, type Piece, PieceType } from './pieces/index.js'
 import { FILES, RANKS, Square, type SquareName } from './square.js'
 
-const BACK_RANK: PieceName[] = [
-  PieceName.Rook,
-  PieceName.Knight,
-  PieceName.Bishop,
-  PieceName.Queen,
-  PieceName.King,
-  PieceName.Bishop,
-  PieceName.Knight,
-  PieceName.Rook,
+const BACK_RANK: PieceType[] = [
+  PieceType.Rook,
+  PieceType.Knight,
+  PieceType.Bishop,
+  PieceType.Queen,
+  PieceType.King,
+  PieceType.Bishop,
+  PieceType.Knight,
+  PieceType.Rook,
 ]
 
 export class Board {
@@ -29,8 +29,8 @@ export class Board {
     const board = Board.empty()
     FILES.forEach((file, i) => {
       board.setPiece(new Square(file, 8), createPiece(BACK_RANK[i], Color.Black))
-      board.setPiece(new Square(file, 7), createPiece(PieceName.Pawn, Color.Black))
-      board.setPiece(new Square(file, 2), createPiece(PieceName.Pawn, Color.White))
+      board.setPiece(new Square(file, 7), createPiece(PieceType.Pawn, Color.Black))
+      board.setPiece(new Square(file, 2), createPiece(PieceType.Pawn, Color.White))
       board.setPiece(new Square(file, 1), createPiece(BACK_RANK[i], Color.White))
     })
     return board

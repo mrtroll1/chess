@@ -3,6 +3,9 @@ import { useState } from 'react'
 import { BoardSquare } from './BoardSquare'
 import './ChessBoard.css'
 
+/** Ranks top to bottom, as the board is drawn from White's side. */
+const DISPLAY_RANKS = [...RANKS].reverse()
+
 interface ChessBoardProps {
   board: Board
   onMove: (move: MoveRequest) => void
@@ -33,7 +36,7 @@ export function ChessBoard({ board, onMove }: ChessBoardProps) {
 
   return (
     <div className="chess-board">
-      {RANKS.map((rank) =>
+      {DISPLAY_RANKS.map((rank) =>
         FILES.map((file) => {
           const square = new Square(file, rank)
           return (

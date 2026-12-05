@@ -3,7 +3,7 @@ export enum Color {
   Black = 'BLACK',
 }
 
-export enum PieceName {
+export enum PieceType {
   Pawn = 'P',
   Rook = 'R',
   Knight = 'N',
@@ -13,7 +13,7 @@ export enum PieceName {
 }
 
 export abstract class Piece {
-  abstract readonly name: PieceName
+  abstract readonly type: PieceType
 
   constructor(readonly color: Color) {}
 }

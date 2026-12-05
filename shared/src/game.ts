@@ -11,9 +11,9 @@ export class IllegalMoveError extends DomainError {
   }
 }
 
-export class NoPieceSelectedError extends DomainError {
-  constructor() {
-    super("You haven't selected a piece to move!")
+export class EmptySquareError extends DomainError {
+  constructor(square: Square) {
+    super(`There is no piece on ${square.name}`)
   }
 }
 
@@ -24,7 +24,7 @@ export class ChessGame {
     const piece = this.board.pieceAt(from)
 
     if (piece === null) {
-      throw new NoPieceSelectedError()
+      throw new EmptySquareError(from)
     }
 
     if (!this.isLegalMove(player, piece, from, to)) {

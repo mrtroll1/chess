@@ -1,24 +1,24 @@
-import { Color, type Piece, PieceName } from '@chess/shared'
+import { Color, type Piece, PieceType } from '@chess/shared'
 
-const SYMBOLS: Record<Color, Record<PieceName, string>> = {
+const SYMBOLS: Record<Color, Record<PieceType, string>> = {
   [Color.White]: {
-    [PieceName.King]: '♔',
-    [PieceName.Queen]: '♕',
-    [PieceName.Rook]: '♖',
-    [PieceName.Bishop]: '♗',
-    [PieceName.Knight]: '♘',
-    [PieceName.Pawn]: '♙',
+    [PieceType.King]: '♔',
+    [PieceType.Queen]: '♕',
+    [PieceType.Rook]: '♖',
+    [PieceType.Bishop]: '♗',
+    [PieceType.Knight]: '♘',
+    [PieceType.Pawn]: '♙',
   },
   [Color.Black]: {
-    [PieceName.King]: '♚',
-    [PieceName.Queen]: '♛',
-    [PieceName.Rook]: '♜',
-    [PieceName.Bishop]: '♝',
-    [PieceName.Knight]: '♞',
-    [PieceName.Pawn]: '♟',
+    [PieceType.King]: '♚',
+    [PieceType.Queen]: '♛',
+    [PieceType.Rook]: '♜',
+    [PieceType.Bishop]: '♝',
+    [PieceType.Knight]: '♞',
+    [PieceType.Pawn]: '♟',
   },
 }
 
 export function ChessPiece({ piece }: { piece: Piece }) {
-  return <span className="chess-piece">{SYMBOLS[piece.color][piece.name]}</span>
+  return <span className="chess-piece">{SYMBOLS[piece.color][piece.type]}</span>
 }
