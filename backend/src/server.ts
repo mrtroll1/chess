@@ -1,6 +1,15 @@
-import { type ApiError, type BoardState, type Game, type GameId, type MoveRequest, Player, Square } from '@chess/shared'
+import {
+  type ApiError,
+  type BoardState,
+  ChessGame,
+  DomainError,
+  type Game,
+  type GameId,
+  type MoveRequest,
+  Player,
+  Square,
+} from '@chess/shared'
 import Fastify from 'fastify'
-import { ChessGame, DomainError } from './chess.js'
 
 const games = new Map<GameId, ChessGame>()
 

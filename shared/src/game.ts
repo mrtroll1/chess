@@ -1,27 +1,10 @@
-import { Board, Color, FILES, type Piece, PieceName, type Player, Square } from '@chess/shared'
+import { Board } from './board.js'
+import type { Piece } from './pieces.js'
+import type { Player } from './player.js'
+import type { Square } from './square.js'
 
-const BACK_RANK: PieceName[] = [
-  PieceName.Rook,
-  PieceName.Knight,
-  PieceName.Bishop,
-  PieceName.Queen,
-  PieceName.King,
-  PieceName.Bishop,
-  PieceName.Knight,
-  PieceName.Rook,
-]
-
-export function createStartingBoard(): Board {
-  const board = Board.empty()
-  FILES.forEach((file, i) => {
-    board.setPiece(new Square(file, 8), { name: BACK_RANK[i], color: Color.Black })
-    board.setPiece(new Square(file, 7), { name: PieceName.Pawn, color: Color.Black })
-    board.setPiece(new Square(file, 2), { name: PieceName.Pawn, color: Color.White })
-    board.setPiece(new Square(file, 1), { name: BACK_RANK[i], color: Color.White })
-  })
-  return board
-}
 export class DomainError extends Error {}
+
 export class IllegalMoveError extends DomainError {
   constructor() {
     super("That's an illegal move!")
@@ -33,8 +16,9 @@ export class NoPieceSelectedError extends DomainError {
     super("You haven't selected a piece to move!")
   }
 }
+
 export class ChessGame {
-  constructor(public board: Board = createStartingBoard()) {}
+  constructor(public board: Board = Board.starting()) {}
 
   move(player: Player, from: Square, to: Square): void {
     const piece = this.board.pieceAt(from)

@@ -1,0 +1,5 @@
+ways in which a move can be illegal:
+    1. player does not own the piece
+    2. the piece can not reach the destination square
+    3. the destination square is already occupied by this player's piece
+    4. after this move, the player is in check
