@@ -1,4 +1,4 @@
-import { type Board, Color, FILES, PieceName, RANKS, type Square } from '@chess/shared'
+import { Board, Color, FILES, type Piece, PieceName, type Player, Square } from '@chess/shared'
 
 const BACK_RANK: PieceName[] = [
   PieceName.Rook,
@@ -11,44 +11,55 @@ const BACK_RANK: PieceName[] = [
   PieceName.Rook,
 ]
 
-export function createEmptyBoard(): Board {
-  const board = {} as Board
-  for (const rank of RANKS) {
-    for (const file of FILES) {
-      board[`${file}${rank}`] = null
-    }
-  }
-  return board
-}
-
 export function createStartingBoard(): Board {
-  const board = createEmptyBoard()
+  const board = Board.empty()
   FILES.forEach((file, i) => {
-    board[`${file}8`] = { name: BACK_RANK[i], color: Color.Black }
-    board[`${file}7`] = { name: PieceName.Pawn, color: Color.Black }
-    board[`${file}2`] = { name: PieceName.Pawn, color: Color.White }
-    board[`${file}1`] = { name: BACK_RANK[i], color: Color.White }
+    board.setPiece(new Square(file, 8), { name: BACK_RANK[i], color: Color.Black })
+    board.setPiece(new Square(file, 7), { name: PieceName.Pawn, color: Color.Black })
+    board.setPiece(new Square(file, 2), { name: PieceName.Pawn, color: Color.White })
+    board.setPiece(new Square(file, 1), { name: BACK_RANK[i], color: Color.White })
   })
   return board
 }
-
-export class IllegalMoveError extends Error {
+export class DomainError extends Error {}
+export class IllegalMoveError extends DomainError {
   constructor() {
     super("That's an illegal move!")
   }
 }
 
+export class NoPieceSelectedError extends DomainError {
+  constructor() {
+    super("You haven't selected a piece to move!")
+  }
+}
 export class ChessGame {
   constructor(public board: Board = createStartingBoard()) {}
 
-  /** Throws IllegalMoveError if `player` has no piece on `from`, or either square is invalid. */
-  move(player: Color, from: Square, to: Square): void {
-    const piece = this.board[from]
-    if (!piece || piece.color !== player || !(to in this.board) || from === to) {
+  move(player: Player, from: Square, to: Square): void {
+    const piece = this.board.pieceAt(from)
+
+    if (piece === null) {
+      throw new NoPieceSelectedError()
+    }
+
+    if (!this.isLegalMove(player, piece, from, to)) {
       throw new IllegalMoveError()
     }
 
-    this.board[from] = null
-    this.board[to] = piece
+    this.board.setPiece(from, null)
+    this.board.setPiece(to, piece)
+  }
+
+  isLegalMove(player: Player, piece: Piece, from: Square, to: Square): boolean {
+    if (!player.ownsPiece(piece)) {
+      return false
+    }
+
+    if (!this.board.getAllowedSquares(piece, from).some((square) => square.equals(to))) {
+      return false
+    }
+
+    return true
   }
 }

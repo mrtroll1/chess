@@ -1,4 +1,4 @@
-import type { ApiError, Board, Game, GameId, MoveRequest } from '@chess/shared'
+import { type ApiError, Board, type BoardState, type Game, type GameId, type MoveRequest } from '@chess/shared'
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`/api${path}`, init)
@@ -9,18 +9,20 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return body as T
 }
 
-export function createGame(id: GameId): Promise<Game> {
-  return request(`/game/${id}/create`, { method: 'POST' })
+export async function createGame(id: GameId): Promise<Board> {
+  const game = await request<Game>(`/game/${id}/create`, { method: 'POST' })
+  return Board.fromJSON(game.board)
 }
 
-export function makeMove(id: GameId, move: MoveRequest): Promise<Board> {
-  return request(`/game/${id}/position/move`, {
+export async function makeMove(id: GameId, move: MoveRequest): Promise<Board> {
+  const state = await request<BoardState>(`/game/${id}/position/move`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(move),
   })
+  return Board.fromJSON(state)
 }
 
-export function getPosition(id: GameId): Promise<Board> {
-  return request(`/game/${id}/position/current`)
+export async function getPosition(id: GameId): Promise<Board> {
+  return Board.fromJSON(await request<BoardState>(`/game/${id}/position/current`))
 }

@@ -1,4 +1,4 @@
-import { type Board, FILES, type MoveRequest, RANKS, type Square } from '@chess/shared'
+import { type Board, FILES, type MoveRequest, RANKS, Square } from '@chess/shared'
 import { useState } from 'react'
 import { BoardSquare } from './BoardSquare'
 import './ChessBoard.css'
@@ -12,21 +12,21 @@ export function ChessBoard({ board, onMove }: ChessBoardProps) {
   const [selected, setSelected] = useState<Square | null>(null)
 
   function handleClick(square: Square) {
-    const clickedPiece = board[square]
+    const clickedPiece = board.pieceAt(square)
 
     if (!selected) {
       if (clickedPiece) setSelected(square)
       return
     }
 
-    const selectedPiece = board[selected]
-    if (square === selected) {
+    const selectedPiece = board.pieceAt(selected)
+    if (square.equals(selected)) {
       setSelected(null)
     } else if (clickedPiece && selectedPiece && clickedPiece.color === selectedPiece.color) {
       // Clicking another of your own pieces switches the selection.
       setSelected(square)
     } else if (selectedPiece) {
-      onMove({ player: selectedPiece.color, from: selected, to: square })
+      onMove({ player: selectedPiece.color, from: selected.name, to: square.name })
       setSelected(null)
     }
   }
@@ -35,13 +35,13 @@ export function ChessBoard({ board, onMove }: ChessBoardProps) {
     <div className="chess-board">
       {RANKS.map((rank) =>
         FILES.map((file) => {
-          const square: Square = `${file}${rank}`
+          const square = new Square(file, rank)
           return (
             <BoardSquare
-              key={square}
+              key={square.name}
               square={square}
-              piece={board[square]}
-              isSelected={square === selected}
+              piece={board.pieceAt(square)}
+              isSelected={square.equals(selected)}
               onClick={handleClick}
             />
           )
