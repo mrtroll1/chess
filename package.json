@@ -2,6 +2,7 @@
   "name": "chess",
   "private": true,
   "workspaces": [
+    "shared",
     "frontend",
     "backend"
   ],

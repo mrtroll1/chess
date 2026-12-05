@@ -1,7 +1,16 @@
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defaultClientConditions, defineConfig } from 'vite'
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  resolve: {
+    // Use @chess/shared's TypeScript source directly (no prebuild needed in dev).
+    conditions: ['source', ...defaultClientConditions],
+  },
+  server: {
+    // Forward API calls to the Fastify backend in dev.
+    proxy: {
+      '/api': 'http://localhost:8000',
+    },
+  },
 })
