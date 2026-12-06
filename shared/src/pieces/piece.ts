@@ -21,6 +21,14 @@ export abstract class Piece {
 
   constructor(readonly color: Color) {}
 
+  canCapture(occupant: Piece | null): boolean {
+    return occupant !== null && occupant.color !== this.color
+  }
+
+  protected canLandOn(occupant: Piece | null): boolean {
+    return occupant === null || this.canCapture(occupant)
+  }
+
   abstract squaresItCanReach(from: Square, occupancy: Occupancy): Square[]
 
   squaresItAttacks(from: Square, occupancy: Occupancy): Square[] {
@@ -32,7 +40,7 @@ export abstract class Piece {
 
     for (const [fileStep, rankStep] of steps) {
       const square = from.offset(fileStep, rankStep)
-      if (square !== null && (occupancy.pieceAt(square) === null || this.isOpponentOn(square, occupancy))) {
+      if (square !== null && this.canLandOn(occupancy.pieceAt(square))) {
         squares.push(square)
       }
     }
@@ -49,16 +57,11 @@ export abstract class Piece {
         squares.push(square)
         square = square.offset(fileStep, rankStep)
       }
-      if (square !== null && this.isOpponentOn(square, occupancy)) {
+      if (square !== null && this.canLandOn(occupancy.pieceAt(square))) {
         squares.push(square)
       }
     }
 
     return squares
-  }
-
-  protected isOpponentOn(square: Square, occupancy: Occupancy): boolean {
-    const occupant = occupancy.pieceAt(square)
-    return occupant !== null && occupant.color !== this.color
   }
 }

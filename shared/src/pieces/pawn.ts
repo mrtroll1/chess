@@ -61,6 +61,6 @@ export class Pawn extends Piece {
   }
 
   private captureSquares(from: Square, occupancy: Occupancy): Square[] {
-    return this.squaresItAttacks(from, occupancy).filter((square) => this.isOpponentOn(square, occupancy))
+    return this.squaresItAttacks(from, occupancy).filter((square) => this.canCapture(occupancy.pieceAt(square)))
   }
 }
