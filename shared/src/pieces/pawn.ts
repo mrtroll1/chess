@@ -1,6 +1,5 @@
-import type { Board } from '../board.js'
 import type { RankNumber, Square } from '../square.js'
-import { Color, Piece, PieceType, type Step } from './piece.js'
+import { Color, Piece, PieceType, type Occupancy, type Step } from './piece.js'
 
 const PAWN_DIRECTION: Record<Color, Step> = {
   [Color.White]: [0, 1],
@@ -26,11 +25,11 @@ const START_RANK: Record<Color, RankNumber> = {
 export class Pawn extends Piece {
   readonly type = PieceType.Pawn
 
-  squaresItCanReach(from: Square, board: Board): Square[] {
-    return [...this.squaresForward(from, board), ...this.captureSquares(from, board)]
+  squaresItCanReach(from: Square, occupancy: Occupancy): Square[] {
+    return [...this.squaresForward(from, occupancy), ...this.captureSquares(from, occupancy)]
   }
 
-  private squaresForward(from: Square, board: Board): Square[] {
+  private squaresForward(from: Square, occupancy: Occupancy): Square[] {
     const [fileStep, rankStep] = PAWN_DIRECTION[this.color]
     let maxSteps = 1
     if (from.rank === START_RANK[this.color]) {
@@ -39,7 +38,7 @@ export class Pawn extends Piece {
 
     const squares: Square[] = []
     let square = from.offset(fileStep, rankStep)
-    while (square !== null && board.pieceAt(square) === null && squares.length < maxSteps) {
+    while (square !== null && occupancy.pieceAt(square) === null && squares.length < maxSteps) {
       squares.push(square)
       square = square.offset(fileStep, rankStep)
     }
@@ -47,12 +46,12 @@ export class Pawn extends Piece {
     return squares
   }
 
-  private captureSquares(from: Square, board: Board): Square[] {
+  private captureSquares(from: Square, occupancy: Occupancy): Square[] {
     const squares: Square[] = []
 
     for (const [fileStep, rankStep] of PAWN_CAPTURE_STEPS[this.color]) {
       const square = from.offset(fileStep, rankStep)
-      if (square !== null && this.isOpponentOn(square, board)) {
+      if (square !== null && this.isOpponentOn(square, occupancy)) {
         squares.push(square)
       }
     }

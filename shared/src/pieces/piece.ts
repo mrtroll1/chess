@@ -1,7 +1,10 @@
-import type { Board } from '../board.js'
 import type { Square } from '../square.js'
 
 export type Step = readonly [number, number]
+
+export interface Occupancy {
+  pieceAt(square: Square): Piece | null
+}
 
 export enum Color {
   White = 'WHITE',
@@ -22,14 +25,14 @@ export abstract class Piece {
 
   constructor(readonly color: Color) {}
 
-  abstract squaresItCanReach(from: Square, board: Board): Square[]
+  abstract squaresItCanReach(from: Square, occupancy: Occupancy): Square[]
 
-  protected squaresOneStepAway(from: Square, board: Board, steps: readonly Step[]): Square[] {
+  protected squaresOneStepAway(from: Square, occupancy: Occupancy, steps: readonly Step[]): Square[] {
     const squares: Square[] = []
 
     for (const [fileStep, rankStep] of steps) {
       const square = from.offset(fileStep, rankStep)
-      if (square !== null && (board.pieceAt(square) === null || this.isOpponentOn(square, board))) {
+      if (square !== null && (occupancy.pieceAt(square) === null || this.isOpponentOn(square, occupancy))) {
         squares.push(square)
       }
     }
@@ -37,16 +40,16 @@ export abstract class Piece {
     return squares
   }
 
-  protected squaresAlong(from: Square, board: Board, directions: readonly Step[]): Square[] {
+  protected squaresAlong(from: Square, occupancy: Occupancy, directions: readonly Step[]): Square[] {
     const squares: Square[] = []
 
     for (const [fileStep, rankStep] of directions) {
       let square = from.offset(fileStep, rankStep)
-      while (square !== null && board.pieceAt(square) === null) {
+      while (square !== null && occupancy.pieceAt(square) === null) {
         squares.push(square)
         square = square.offset(fileStep, rankStep)
       }
-      if (square !== null && this.isOpponentOn(square, board)) {
+      if (square !== null && this.isOpponentOn(square, occupancy)) {
         squares.push(square)
       }
     }
@@ -54,8 +57,8 @@ export abstract class Piece {
     return squares
   }
 
-  protected isOpponentOn(square: Square, board: Board): boolean {
-    const occupant = board.pieceAt(square)
+  protected isOpponentOn(square: Square, occupancy: Occupancy): boolean {
+    const occupant = occupancy.pieceAt(square)
     return occupant !== null && occupant.color !== this.color
   }
 }

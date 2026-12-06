@@ -1,4 +1,4 @@
-import { Color, createPiece, type Piece, PieceType } from './pieces/index.js'
+import { Color, createPiece, type Occupancy, type Piece, PieceType } from './pieces/index.js'
 import { FILES, RANKS, Square, type SquareName } from './square.js'
 
 const BACK_RANK: PieceType[] = [
@@ -12,7 +12,7 @@ const BACK_RANK: PieceType[] = [
   PieceType.Rook,
 ]
 
-export class Board {
+export class Board implements Occupancy {
   private constructor(private readonly squares: Record<SquareName, Piece | null>) {}
 
   static empty(): Board {

@@ -1,6 +1,5 @@
-import type { Board } from '../board.js'
 import type { Square } from '../square.js'
-import { Piece, PieceType, type Step } from './piece.js'
+import { Piece, PieceType, type Occupancy, type Step } from './piece.js'
 
 const QUEEN_DIRECTIONS: readonly Step[] = [
   [0, 1],
@@ -16,7 +15,7 @@ const QUEEN_DIRECTIONS: readonly Step[] = [
 export class Queen extends Piece {
   readonly type = PieceType.Queen
 
-  squaresItCanReach(from: Square, board: Board): Square[] {
-    return this.squaresAlong(from, board, QUEEN_DIRECTIONS)
+  squaresItCanReach(from: Square, occupancy: Occupancy): Square[] {
+    return this.squaresAlong(from, occupancy, QUEEN_DIRECTIONS)
   }
 }
