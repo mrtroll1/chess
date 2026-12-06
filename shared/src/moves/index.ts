@@ -1,11 +1,12 @@
 import type { Board } from '../board.js'
 import { PieceType } from '../pieces/index.js'
 import type { Square } from '../square.js'
+import { CastlingMove } from './castling.js'
 import { EnPassantMove } from './en-passant.js'
 import { Move, type MoveContext } from './move.js'
 import { PROMOTION_RANK, PromotionMove } from './promotion.js'
 
-export { EnPassantMove, Move, PromotionMove }
+export { CastlingMove, EnPassantMove, Move, PromotionMove }
 export type { MoveContext }
 
 export function createMove(board: Board, from: Square, to: Square, promotion: PieceType = PieceType.Queen): Move {
@@ -22,6 +23,15 @@ export function createMove(board: Board, from: Square, to: Square, promotion: Pi
     piece.squaresItAttacks(from, board).some((square) => square.equals(to))
   ) {
     return new EnPassantMove(from, to)
+  }
+
+  if (
+    piece !== null &&
+    piece.type === PieceType.King &&
+    from.rank === to.rank &&
+    Math.abs(to.fileIndex - from.fileIndex) === 2
+  ) {
+    return new CastlingMove(from, to)
   }
 
   return new Move(from, to)
