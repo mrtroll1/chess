@@ -1,4 +1,4 @@
-import type { Board, GameId, MoveRequest } from '@chess/shared'
+import type { Board, GameId, Move } from '@chess/shared'
 import { useState } from 'react'
 import { createGame, makeMove } from './api'
 import { ChessBoard } from './components/ChessBoard'
@@ -17,7 +17,7 @@ function App() {
     }
   }
 
-  async function handleMove(move: MoveRequest) {
+  async function handleMove(move: Move) {
     if (!game) return
     try {
       const board = await makeMove(game.id, move)

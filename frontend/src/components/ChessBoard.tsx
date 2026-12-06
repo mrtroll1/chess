@@ -1,4 +1,4 @@
-import { type Board, FILES, type MoveRequest, RANKS, Square } from '@chess/shared'
+import { type Board, FILES, Move, RANKS, Square } from '@chess/shared'
 import { useState } from 'react'
 import { BoardSquare } from './BoardSquare'
 import './ChessBoard.css'
@@ -8,7 +8,7 @@ const DISPLAY_RANKS = [...RANKS].reverse()
 
 interface ChessBoardProps {
   board: Board
-  onMove: (move: MoveRequest) => void
+  onMove: (move: Move) => void
 }
 
 export function ChessBoard({ board, onMove }: ChessBoardProps) {
@@ -29,7 +29,7 @@ export function ChessBoard({ board, onMove }: ChessBoardProps) {
       // Clicking another of your own pieces switches the selection.
       setSelected(square)
     } else if (selectedPiece) {
-      onMove({ from: selected.name, to: square.name })
+      onMove(new Move(selected, square))
       setSelected(null)
     }
   }

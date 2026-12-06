@@ -1,11 +1,12 @@
 import { Board } from './board.js'
+import { Move } from './move.js'
 import type { Color } from './color.js'
 import { createPiece, type Piece, type PieceType } from './pieces/index.js'
 import { Square, type SquareName } from './square.js'
 
 // --- API contract (all routes are prefixed with /api) ---
 //   POST /game/:id/create           -> Game
-//   POST /game/:id/position/move    body: MoveRequest -> BoardJSON
+//   POST /game/:id/position/move    body: MoveJSON -> BoardJSON
 //   GET  /game/:id/position/current -> BoardJSON
 // Errors respond with a non-2xx status and an ApiError body.
 
@@ -23,7 +24,7 @@ export interface Game {
   board: BoardJSON
 }
 
-export interface MoveRequest {
+export interface MoveJSON {
   from: SquareName
   to: SquareName
 }
@@ -40,6 +41,14 @@ export function pieceToJSON(piece: Piece): PieceJSON {
 
 export function pieceFromJSON(json: PieceJSON): Piece {
   return createPiece(json.type, json.color)
+}
+
+export function moveToJSON(move: Move): MoveJSON {
+  return { from: move.from.name, to: move.to.name }
+}
+
+export function moveFromJSON(json: MoveJSON): Move {
+  return new Move(Square.fromName(json.from), Square.fromName(json.to))
 }
 
 export function boardToJSON(board: Board): BoardJSON {

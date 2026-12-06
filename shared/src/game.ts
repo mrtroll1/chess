@@ -1,5 +1,6 @@
 import { Board } from './board.js'
 import { Color, OPPONENT } from './color.js'
+import type { Move } from './move.js'
 import type { Piece } from './pieces/index.js'
 import { Player } from './player.js'
 import type { Square } from './square.js'
@@ -27,19 +28,18 @@ export class ChessGame {
     return new Player(this.turn)
   }
 
-  move(from: Square, to: Square): void {
-    const piece = this.board.pieceAt(from)
+  move(move: Move): void {
+    const piece = this.board.pieceAt(move.from)
 
     if (piece === null) {
-      throw new EmptySquareError(from)
+      throw new EmptySquareError(move.from)
     }
 
-    if (!this.isLegalMove(this.currentPlayer, piece, from, to)) {
+    if (!this.isLegalMove(this.currentPlayer, piece, move)) {
       throw new IllegalMoveError()
     }
 
-    this.board.setPiece(from, null)
-    this.board.setPiece(to, piece)
+    move.apply(this.board)
     this.switchTurn()
   }
 
@@ -47,26 +47,19 @@ export class ChessGame {
     this.turn = OPPONENT[this.turn]
   }
 
-  isLegalMove(player: Player, piece: Piece, from: Square, to: Square): boolean {
+  isLegalMove(player: Player, piece: Piece, move: Move): boolean {
     if (!player.ownsPiece(piece)) {
       return false
     }
 
-    if (!piece.squaresItCanReach(from, this.board).some((square) => square.equals(to))) {
+    if (!piece.squaresItCanReach(move.from, this.board).some((square) => square.equals(move.to))) {
       return false
     }
 
-    if (this.leavesKingInCheck(player, from, to)) {
+    if (move.leavesKingInCheck(player, this.board)) {
       return false
     }
 
     return true
-  }
-
-  private leavesKingInCheck(player: Player, from: Square, to: Square): boolean {
-    const scratch = this.board.copy()
-    scratch.setPiece(to, scratch.pieceAt(from))
-    scratch.setPiece(from, null)
-    return player.isInCheck(scratch)
   }
 }

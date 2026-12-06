@@ -6,8 +6,8 @@ import {
   DomainError,
   type Game,
   type GameId,
-  type MoveRequest,
-  Square,
+  type MoveJSON,
+  moveFromJSON,
 } from '@chess/shared'
 import Fastify from 'fastify'
 
@@ -24,17 +24,15 @@ await app.register(
       return { id, board: boardToJSON(game.board) }
     })
 
-    api.post<{ Params: { id: GameId }; Body: MoveRequest; Reply: BoardJSON | ApiError }>(
+    api.post<{ Params: { id: GameId }; Body: MoveJSON; Reply: BoardJSON | ApiError }>(
       '/game/:id/position/move',
       async (req, reply) => {
         const game = games.get(req.params.id)
         if (!game) {
           return reply.code(404).send({ error: 'Game not found' })
         }
-        const from = Square.fromName(req.body.from)
-        const to = Square.fromName(req.body.to)
         try {
-          game.move(from, to)
+          game.move(moveFromJSON(req.body))
         } catch (err) {
           if (err instanceof DomainError) {
             return reply.code(400).send({ error: err.message })

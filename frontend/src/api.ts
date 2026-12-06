@@ -5,7 +5,8 @@ import {
   boardFromJSON,
   type Game,
   type GameId,
-  type MoveRequest,
+  type Move,
+  moveToJSON,
 } from '@chess/shared'
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -22,11 +23,11 @@ export async function createGame(id: GameId): Promise<Board> {
   return boardFromJSON(game.board)
 }
 
-export async function makeMove(id: GameId, move: MoveRequest): Promise<Board> {
+export async function makeMove(id: GameId, move: Move): Promise<Board> {
   const state = await request<BoardJSON>(`/game/${id}/position/move`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(move),
+    body: JSON.stringify(moveToJSON(move)),
   })
   return boardFromJSON(state)
 }
