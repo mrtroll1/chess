@@ -47,16 +47,20 @@ export class Pawn extends Piece {
     return squares
   }
 
-  private captureSquares(from: Square, occupancy: Occupancy): Square[] {
+  squaresItAttacks(from: Square, _occupancy: Occupancy): Square[] {
     const squares: Square[] = []
 
     for (const [fileStep, rankStep] of PAWN_CAPTURE_STEPS[this.color]) {
       const square = from.offset(fileStep, rankStep)
-      if (square !== null && this.isOpponentOn(square, occupancy)) {
+      if (square !== null) {
         squares.push(square)
       }
     }
 
     return squares
+  }
+
+  private captureSquares(from: Square, occupancy: Occupancy): Square[] {
+    return this.squaresItAttacks(from, occupancy).filter((square) => this.isOpponentOn(square, occupancy))
   }
 }

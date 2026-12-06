@@ -56,6 +56,17 @@ export class ChessGame {
       return false
     }
 
+    if (this.leavesKingInCheck(player, from, to)) {
+      return false
+    }
+
     return true
+  }
+
+  private leavesKingInCheck(player: Player, from: Square, to: Square): boolean {
+    const scratch = this.board.copy()
+    scratch.setPiece(to, scratch.pieceAt(from))
+    scratch.setPiece(from, null)
+    return player.isInCheck(scratch)
   }
 }

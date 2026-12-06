@@ -37,12 +37,25 @@ export class Board implements Occupancy {
     return board
   }
 
+  copy(): Board {
+    return new Board({ ...this.squares })
+  }
+
   pieceAt(square: Square): Piece | null {
     return this.squares[square.name]
   }
 
   setPiece(square: Square, piece: Piece | null): void {
     this.squares[square.name] = piece
+  }
+
+  kingSquare(color: Color): Square | null {
+    for (const [square, piece] of this.entries()) {
+      if (piece !== null && piece.type === PieceType.King && piece.color === color) {
+        return square
+      }
+    }
+    return null
   }
 
   entries(): [Square, Piece | null][] {

@@ -9,16 +9,6 @@
   "scripts": {
     "dev:frontend": "npm run dev -w frontend",
     "dev:backend": "npm run dev -w backend",
-    "build": "npm run build --workspaces",
-    "deps": "node scripts/generate-deps.mjs",
-    "prepare": "simple-git-hooks"
-  },
-  "devDependencies": {
-    "@swc/core": "^1.16.30",
-    "dependency-cruiser": "^18.9.0",
-    "simple-git-hooks": "^2.14.0"
-  },
-  "simple-git-hooks": {
-    "pre-commit": "npm run deps --silent && git add docs/dependencies.md"
+    "build": "npm run build --workspaces"
   }
 }

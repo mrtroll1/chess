@@ -23,6 +23,10 @@ export abstract class Piece {
 
   abstract squaresItCanReach(from: Square, occupancy: Occupancy): Square[]
 
+  squaresItAttacks(from: Square, occupancy: Occupancy): Square[] {
+    return this.squaresItCanReach(from, occupancy)
+  }
+
   protected squaresOneStepAway(from: Square, occupancy: Occupancy, steps: readonly Step[]): Square[] {
     const squares: Square[] = []
 
