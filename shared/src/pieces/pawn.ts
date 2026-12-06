@@ -1,5 +1,6 @@
 import type { RankNumber, Square } from '../square.js'
-import { Color, Piece, PieceType, type Occupancy, type Step } from './piece.js'
+import { Color } from '../color.js'
+import { Piece, PieceType, type Occupancy, type Step } from './piece.js'
 
 const PAWN_DIRECTION: Record<Color, Step> = {
   [Color.White]: [0, 1],

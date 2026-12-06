@@ -1,5 +1,6 @@
 import { Board } from './board.js'
-import { type Color, createPiece, type Piece, type PieceType } from './pieces/index.js'
+import type { Color } from './color.js'
+import { createPiece, type Piece, type PieceType } from './pieces/index.js'
 import { Square, type SquareName } from './square.js'
 
 // --- API contract (all routes are prefixed with /api) ---
@@ -15,7 +16,6 @@ export interface PieceJSON {
   color: Color
 }
 
-/** Every square is present; `null` means the square is empty. */
 export type BoardJSON = Record<SquareName, PieceJSON | null>
 
 export interface Game {

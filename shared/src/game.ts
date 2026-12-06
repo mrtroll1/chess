@@ -1,5 +1,6 @@
 import { Board } from './board.js'
-import { Color, type Piece } from './pieces/index.js'
+import { Color, OPPONENT } from './color.js'
+import type { Piece } from './pieces/index.js'
 import { Player } from './player.js'
 import type { Square } from './square.js'
 
@@ -15,11 +16,6 @@ export class EmptySquareError extends DomainError {
   constructor(square: Square) {
     super(`There is no piece on ${square.name}`)
   }
-}
-
-const OPPONENT: Record<Color, Color> = {
-  [Color.White]: Color.Black,
-  [Color.Black]: Color.White,
 }
 
 export class ChessGame {

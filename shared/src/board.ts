@@ -1,4 +1,5 @@
-import { Color, createPiece, type Occupancy, type Piece, PieceType } from './pieces/index.js'
+import { Color } from './color.js'
+import { createPiece, type Occupancy, type Piece, PieceType } from './pieces/index.js'
 import { FILES, RANKS, Square, type SquareName } from './square.js'
 
 const BACK_RANK: PieceType[] = [

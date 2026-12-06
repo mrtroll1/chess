@@ -1,14 +1,10 @@
+import type { Color } from '../color.js'
 import type { Square } from '../square.js'
 
 export type Step = readonly [number, number]
 
 export interface Occupancy {
   pieceAt(square: Square): Piece | null
-}
-
-export enum Color {
-  White = 'WHITE',
-  Black = 'BLACK',
 }
 
 export enum PieceType {
