@@ -56,7 +56,7 @@ export class ChessGame {
       return false
     }
 
-    if (!this.board.getAllowedSquares(piece, from).some((square) => square.equals(to))) {
+    if (!piece.squaresItCanReach(from, this.board).some((square) => square.equals(to))) {
       return false
     }
 

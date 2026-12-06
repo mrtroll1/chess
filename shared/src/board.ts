@@ -50,8 +50,4 @@ export class Board {
       piece,
     ])
   }
-
-  getAllowedSquares(piece: Piece, from: Square): Square[] {
-    return piece.squaresItCanReach(from)
-  }
 }

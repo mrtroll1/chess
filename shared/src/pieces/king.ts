@@ -1,7 +1,8 @@
+import type { Board } from '../board.js'
 import type { Square } from '../square.js'
-import { Piece, PieceType } from './piece.js'
+import { Piece, PieceType, type Step } from './piece.js'
 
-const KING_STEPS: readonly [number, number][] = [
+const KING_STEPS: readonly Step[] = [
   [-1, 1],
   [0, 1],
   [1, 1],
@@ -15,16 +16,7 @@ const KING_STEPS: readonly [number, number][] = [
 export class King extends Piece {
   readonly type = PieceType.King
 
-  squaresItCanReach(from: Square): Square[] {
-    const squares: Square[] = []
-
-    for (const [fileStep, rankStep] of KING_STEPS) {
-      const square = from.offset(fileStep, rankStep)
-      if (square !== null) {
-        squares.push(square)
-      }
-    }
-
-    return squares
+  squaresItCanReach(from: Square, board: Board): Square[] {
+    return this.squaresOneStepAway(from, board, KING_STEPS)
   }
 }

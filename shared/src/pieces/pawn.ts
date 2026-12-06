@@ -1,9 +1,21 @@
+import type { Board } from '../board.js'
 import type { RankNumber, Square } from '../square.js'
-import { Color, Piece, PieceType } from './piece.js'
+import { Color, Piece, PieceType, type Step } from './piece.js'
 
-const FORWARD: Record<Color, number> = {
-  [Color.White]: 1,
-  [Color.Black]: -1,
+const PAWN_DIRECTION: Record<Color, Step> = {
+  [Color.White]: [0, 1],
+  [Color.Black]: [0, -1],
+}
+
+const PAWN_CAPTURE_STEPS: Record<Color, readonly Step[]> = {
+  [Color.White]: [
+    [-1, 1],
+    [1, 1],
+  ],
+  [Color.Black]: [
+    [-1, -1],
+    [1, -1],
+  ],
 }
 
 const START_RANK: Record<Color, RankNumber> = {
@@ -14,19 +26,34 @@ const START_RANK: Record<Color, RankNumber> = {
 export class Pawn extends Piece {
   readonly type = PieceType.Pawn
 
-  squaresItCanReach(from: Square): Square[] {
-    const forward = FORWARD[this.color]
-    const squares: Square[] = []
+  squaresItCanReach(from: Square, board: Board): Square[] {
+    return [...this.squaresForward(from, board), ...this.captureSquares(from, board)]
+  }
 
-    const oneStep = from.offset(0, forward)
-    if (oneStep !== null) {
-      squares.push(oneStep)
+  private squaresForward(from: Square, board: Board): Square[] {
+    const [fileStep, rankStep] = PAWN_DIRECTION[this.color]
+    let maxSteps = 1
+    if (from.rank === START_RANK[this.color]) {
+      maxSteps = 2
     }
 
-    if (from.rank === START_RANK[this.color]) {
-      const twoSteps = from.offset(0, 2 * forward)
-      if (twoSteps !== null) {
-        squares.push(twoSteps)
+    const squares: Square[] = []
+    let square = from.offset(fileStep, rankStep)
+    while (square !== null && board.pieceAt(square) === null && squares.length < maxSteps) {
+      squares.push(square)
+      square = square.offset(fileStep, rankStep)
+    }
+
+    return squares
+  }
+
+  private captureSquares(from: Square, board: Board): Square[] {
+    const squares: Square[] = []
+
+    for (const [fileStep, rankStep] of PAWN_CAPTURE_STEPS[this.color]) {
+      const square = from.offset(fileStep, rankStep)
+      if (square !== null && this.isOpponentOn(square, board)) {
+        squares.push(square)
       }
     }
 
