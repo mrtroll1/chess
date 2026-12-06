@@ -7,7 +7,6 @@ import {
   type Game,
   type GameId,
   type MoveRequest,
-  Player,
   Square,
 } from '@chess/shared'
 import Fastify from 'fastify'
@@ -32,11 +31,10 @@ await app.register(
         if (!game) {
           return reply.code(404).send({ error: 'Game not found' })
         }
-        const player = new Player(req.body.player)
         const from = Square.fromName(req.body.from)
         const to = Square.fromName(req.body.to)
         try {
-          game.move(player, from, to)
+          game.move(from, to)
         } catch (err) {
           if (err instanceof DomainError) {
             return reply.code(400).send({ error: err.message })

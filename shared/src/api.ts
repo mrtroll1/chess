@@ -24,7 +24,6 @@ export interface Game {
 }
 
 export interface MoveRequest {
-  player: Color
   from: SquareName
   to: SquareName
 }

@@ -8,8 +8,15 @@ interface BoardSquareProps {
   onClick: (square: Square) => void
 }
 
+function squareShade(square: Square): 'light' | 'dark' {
+  if ((square.fileIndex + square.rank) % 2 === 0) {
+    return 'dark'
+  }
+  return 'light'
+}
+
 export function BoardSquare({ square, piece, isSelected, onClick }: BoardSquareProps) {
-  const classes = ['board-square', square.isDark() ? 'dark' : 'light', isSelected && 'selected']
+  const classes = ['board-square', squareShade(square), isSelected && 'selected']
   return (
     <button
       type="button"

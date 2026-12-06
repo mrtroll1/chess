@@ -29,10 +29,6 @@ export class Square {
     return FILE_INDEX[this.file]
   }
 
-  isDark(): boolean {
-    return (this.fileIndex + this.rank) % 2 === 0
-  }
-
   equals(other: Square | null | undefined): boolean {
     return !!other && this.file === other.file && this.rank === other.rank
   }

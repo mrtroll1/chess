@@ -1,6 +1,6 @@
 import { Board } from './board.js'
-import type { Piece } from './pieces/index.js'
-import type { Player } from './player.js'
+import { Color, type Piece } from './pieces/index.js'
+import { Player } from './player.js'
 import type { Square } from './square.js'
 
 export class DomainError extends Error {}
@@ -17,22 +17,38 @@ export class EmptySquareError extends DomainError {
   }
 }
 
+const OPPONENT: Record<Color, Color> = {
+  [Color.White]: Color.Black,
+  [Color.Black]: Color.White,
+}
+
 export class ChessGame {
+  private turn = Color.White
+
   constructor(public board: Board = Board.starting()) {}
 
-  move(player: Player, from: Square, to: Square): void {
+  get currentPlayer(): Player {
+    return new Player(this.turn)
+  }
+
+  move(from: Square, to: Square): void {
     const piece = this.board.pieceAt(from)
 
     if (piece === null) {
       throw new EmptySquareError(from)
     }
 
-    if (!this.isLegalMove(player, piece, from, to)) {
+    if (!this.isLegalMove(this.currentPlayer, piece, from, to)) {
       throw new IllegalMoveError()
     }
 
     this.board.setPiece(from, null)
     this.board.setPiece(to, piece)
+    this.switchTurn()
+  }
+
+  private switchTurn(): void {
+    this.turn = OPPONENT[this.turn]
   }
 
   isLegalMove(player: Player, piece: Piece, from: Square, to: Square): boolean {

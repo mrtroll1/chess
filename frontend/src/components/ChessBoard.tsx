@@ -29,7 +29,7 @@ export function ChessBoard({ board, onMove }: ChessBoardProps) {
       // Clicking another of your own pieces switches the selection.
       setSelected(square)
     } else if (selectedPiece) {
-      onMove({ player: selectedPiece.color, from: selected.name, to: square.name })
+      onMove({ from: selected.name, to: square.name })
       setSelected(null)
     }
   }
