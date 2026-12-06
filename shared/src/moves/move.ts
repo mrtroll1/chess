@@ -3,24 +3,29 @@ import type { Piece } from '../pieces/index.js'
 import type { Player } from '../player.js'
 import type { Square } from '../square.js'
 
+export interface MoveContext {
+  piece: Piece
+  board: Board
+  player: Player
+  history: readonly Move[]
+}
+
 export class Move {
   constructor(
     readonly from: Square,
     readonly to: Square,
   ) {}
 
-  isLegal(board: Board, player: Player): boolean {
-    const piece = board.pieceAt(this.from)
-
-    if (piece === null || !player.ownsPiece(piece)) {
+  isLegal(moveContext: MoveContext): boolean {
+    if (!moveContext.player.ownsPiece(moveContext.piece)) {
       return false
     }
 
-    if (!this.canBePlayed(piece, board)) {
+    if (!this.canBePlayed(moveContext)) {
       return false
     }
 
-    if (this.leavesKingInCheck(player, board)) {
+    if (this.leavesKingInCheck(moveContext)) {
       return false
     }
 
@@ -32,11 +37,11 @@ export class Move {
     board.setPiece(this.from, null)
   }
 
-  protected canBePlayed(piece: Piece, board: Board): boolean {
+  protected canBePlayed({ piece, board }: MoveContext): boolean {
     return piece.squaresItCanReach(this.from, board).some((square) => square.equals(this.to))
   }
 
-  protected leavesKingInCheck(player: Player, board: Board): boolean {
+  protected leavesKingInCheck({ player, board }: MoveContext): boolean {
     const scratch = board.copy()
     this.apply(scratch)
     return player.isInCheck(scratch)

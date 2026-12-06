@@ -1,8 +1,8 @@
 import type { Board } from '../board.js'
 import { Color } from '../color.js'
-import { createPiece, type Piece, PieceType } from '../pieces/index.js'
+import { createPiece, PieceType } from '../pieces/index.js'
 import type { RankNumber, Square } from '../square.js'
-import { Move } from './move.js'
+import { Move, type MoveContext } from './move.js'
 
 export const PROMOTION_RANK: Record<Color, RankNumber> = {
   [Color.White]: 8,
@@ -29,7 +29,7 @@ export class PromotionMove extends Move {
     board.setPiece(this.from, null)
   }
 
-  protected canBePlayed(piece: Piece, board: Board): boolean {
-    return PROMOTION_CHOICES.includes(this.promotion) && super.canBePlayed(piece, board)
+  protected canBePlayed(moveContext: MoveContext): boolean {
+    return PROMOTION_CHOICES.includes(this.promotion) && super.canBePlayed(moveContext)
   }
 }
