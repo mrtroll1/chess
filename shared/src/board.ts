@@ -44,7 +44,6 @@ export class Board {
     this.squares[square.name] = piece
   }
 
-  /** Every square with what stands on it (`null` if empty). */
   entries(): [Square, Piece | null][] {
     return (Object.entries(this.squares) as [SquareName, Piece | null][]).map(([name, piece]) => [
       Square.fromName(name),
@@ -52,11 +51,7 @@ export class Board {
     ])
   }
 
-  getAllowedSquares(_piece: Piece, _from: Square): Square[] {
-    const squares: Square[] = []
-    for (const name of Object.keys(this.squares) as SquareName[]) {
-      squares.push(Square.fromName(name))
-    }
-    return squares
+  getAllowedSquares(piece: Piece, from: Square): Square[] {
+    return piece.squaresItCanReach(from)
   }
 }

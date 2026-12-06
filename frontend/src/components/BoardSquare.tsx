@@ -9,7 +9,7 @@ interface BoardSquareProps {
 }
 
 function squareShade(square: Square): 'light' | 'dark' {
-  if ((square.fileIndex + square.rank) % 2 === 0) {
+  if ((square.fileIndex + square.rankIndex) % 2 === 0) {
     return 'dark'
   }
   return 'light'
