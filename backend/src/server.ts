@@ -32,7 +32,7 @@ await app.register(
           return reply.code(404).send({ error: 'Game not found' })
         }
         try {
-          game.move(moveFromJSON(req.body))
+          game.move(moveFromJSON(req.body, game.board))
         } catch (err) {
           if (err instanceof DomainError) {
             return reply.code(400).send({ error: err.message })

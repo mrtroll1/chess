@@ -1,4 +1,4 @@
-import { type Board, FILES, Move, RANKS, Square } from '@chess/shared'
+import { type Board, createMove, FILES, type Move, RANKS, Square } from '@chess/shared'
 import { useState } from 'react'
 import { BoardSquare } from './BoardSquare'
 import './ChessBoard.css'
@@ -29,7 +29,7 @@ export function ChessBoard({ board, onMove }: ChessBoardProps) {
       // Clicking another of your own pieces switches the selection.
       setSelected(square)
     } else if (selectedPiece) {
-      onMove(new Move(selected, square))
+      onMove(createMove(board, selected, square))
       setSelected(null)
     }
   }

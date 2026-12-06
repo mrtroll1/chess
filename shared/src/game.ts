@@ -1,7 +1,6 @@
 import { Board } from './board.js'
 import { Color, OPPONENT } from './color.js'
-import type { Move } from './move.js'
-import type { Piece } from './pieces/index.js'
+import type { Move } from './moves/index.js'
 import { Player } from './player.js'
 import type { Square } from './square.js'
 
@@ -29,13 +28,11 @@ export class ChessGame {
   }
 
   move(move: Move): void {
-    const piece = this.board.pieceAt(move.from)
-
-    if (piece === null) {
+    if (this.board.pieceAt(move.from) === null) {
       throw new EmptySquareError(move.from)
     }
 
-    if (!this.isLegalMove(this.currentPlayer, piece, move)) {
+    if (!move.isLegal(this.board, this.currentPlayer)) {
       throw new IllegalMoveError()
     }
 
@@ -45,21 +42,5 @@ export class ChessGame {
 
   private switchTurn(): void {
     this.turn = OPPONENT[this.turn]
-  }
-
-  isLegalMove(player: Player, piece: Piece, move: Move): boolean {
-    if (!player.ownsPiece(piece)) {
-      return false
-    }
-
-    if (!piece.squaresItCanReach(move.from, this.board).some((square) => square.equals(move.to))) {
-      return false
-    }
-
-    if (move.leavesKingInCheck(player, this.board)) {
-      return false
-    }
-
-    return true
   }
 }

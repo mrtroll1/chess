@@ -1,5 +1,5 @@
 import { Board } from './board.js'
-import { Move } from './move.js'
+import { createMove, type Move, PromotionMove } from './moves/index.js'
 import type { Color } from './color.js'
 import { createPiece, type Piece, type PieceType } from './pieces/index.js'
 import { Square, type SquareName } from './square.js'
@@ -27,6 +27,7 @@ export interface Game {
 export interface MoveJSON {
   from: SquareName
   to: SquareName
+  promotion?: PieceType
 }
 
 export interface ApiError {
@@ -44,11 +45,14 @@ export function pieceFromJSON(json: PieceJSON): Piece {
 }
 
 export function moveToJSON(move: Move): MoveJSON {
+  if (move instanceof PromotionMove) {
+    return { from: move.from.name, to: move.to.name, promotion: move.promotion }
+  }
   return { from: move.from.name, to: move.to.name }
 }
 
-export function moveFromJSON(json: MoveJSON): Move {
-  return new Move(Square.fromName(json.from), Square.fromName(json.to))
+export function moveFromJSON(json: MoveJSON, board: Board): Move {
+  return createMove(board, Square.fromName(json.from), Square.fromName(json.to), json.promotion)
 }
 
 export function boardToJSON(board: Board): BoardJSON {
